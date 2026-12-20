@@ -27,16 +27,20 @@ avatar: /images/scholar.jpg
   </section>
   {% assign static_paths = site.static_files | map: 'path' %}
   {% assign extensions = '.webp,.png,.jpg,.jpeg' | split: ',' %}
-  {% assign groups = 'preprint,ai,early' | split: ',' %}
+  {% assign groups = 'preprint,publications' | split: ',' %}
   {% for group in groups %}
-    {% assign papers = site.data.publications | where: 'group', group %}
+    {% if group == 'preprint' %}
+      {% assign heading = 'Recent Preprints' %}
+      {% assign papers = site.data.publications | where: 'group', 'preprint' %}
+    {% else %}
+      {% assign heading = 'Publications' %}
+      {% assign current = site.data.publications | where: 'group', 'ai' %}
+      {% assign early = site.data.publications | where: 'group', 'early' %}
+      {% assign papers = current | concat: early %}
+    {% endif %}
     {% if papers.size == 0 %}{% continue %}{% endif %}
     <section id="{{ group }}">
-      {% case group %}
-        {% when 'preprint' %}<h2>Recent Preprints</h2>
-        {% when 'ai' %}<h2>Publications · Trustworthy &amp; Explainable AI</h2>
-        {% when 'early' %}<h2>Early Research · Time Series Forecasting</h2>
-      {% endcase %}
+      <h2>{{ heading }}</h2>
       {% for paper in papers %}
         {% assign url = paper.url %}
         {% if paper.arxiv %}
