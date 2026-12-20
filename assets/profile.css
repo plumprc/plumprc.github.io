@@ -1,0 +1,49 @@
+/* Loaded only on the personal homepage. */
+#posts > .post-header { display: none; }
+.research-home { color: #555; line-height: 1.65; }
+.research-home .bio, .research-home .paper {
+  display: grid;
+  grid-template-columns: 26% minmax(0,1fr);
+  gap: 4%;
+  align-items: center;
+}
+.research-home .portrait {
+  width: 148px; max-width: 95%; height: auto; margin: auto;
+  border: 1px solid #eee; border-radius: 50%; padding: 4px;
+}
+.research-home h1, .research-home h2, .research-home h3 {
+  color: #222; margin: 0; line-height: 1.35; font-weight: 600;
+}
+.research-home h1 { font-size: 34px; }
+.research-home h1 i { font: italic 20px Georgia,serif; margin-left: 6px; color: #888; }
+.research-home .affiliation { color: #666; font-size: 16px; }
+.research-home p { margin: 12px 0; text-align: left; }
+.research-home .profiles, .research-home .resources { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.research-home .fa { margin-right: 3px; }
+.research-home h2 { margin-top: 44px; font-size: 23px; padding-bottom: 10px; border-bottom: 2px solid #333; }
+.research-home .paper { padding: 24px 0; border-bottom: 1px solid #eee; }
+.research-home .plate { position: relative; background: #f6f6f6; }
+.research-home .plate img { display: block; width: 100%; height: auto; padding: 0; margin: 0; border: none; }
+.research-home .plate span {
+  position: absolute; top: 0; left: 0; background: #222; color: white;
+  padding: 3px 9px; font-size: 12px; font-weight: 600; letter-spacing: .25px;
+}
+.research-home h3 { font-size: 17px; }
+.research-home h3 a { color: inherit; border: none; }
+.research-home h3 a:hover { text-decoration: underline; }
+.research-home .byline { margin-top: 6px; color: #777; }
+.research-home strong { color: #222; }
+.research-home .resources { margin-top: 8px; font-size: 13px; }
+.research-home .paper p { margin: 6px 0; }
+.research-home .all-work { margin-top: 28px; text-align: center; }
+@media (max-width: 600px) {
+  .research-home .bio { display: block; }
+  .research-home .portrait { width: 80px; float: right; margin: 0 0 10px 10px; }
+  .research-home .affiliation { font-size: 14px; }
+  .research-home .paper { display: block; }
+  .research-home .plate { float: left; width: 128px; margin: 3px 14px 6px 0; }
+  .research-home .plate span { font-size: 10px; padding: 2px 4px; letter-spacing: 0; }
+  .research-home .paper::after { content: ""; display: block; clear: both; }
+  .research-home h3 { font-size: 16px; }
+  .research-home .profiles { gap: 12px; }
+}

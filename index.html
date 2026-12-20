@@ -2,31 +2,54 @@
 layout: page
 title: Zhe Li (plum)
 lang: en
+profile: true
 ---
-<div class="post-body">
-  <p style="text-align:center">Singapore Management University<br>
-    <a href="https://scholar.google.com/citations?hl=en&amp;user=y7Msnr4AAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a>
-    &ensp;·&ensp; <a href="https://github.com/plumprc">GitHub</a>
-    &ensp;·&ensp; <a href="/blog/">Blog</a>
-  </p>
-  <p>I study trustworthy and explainable AI. My research focuses on how training examples shape language model behavior and how we can make language and multimodal models safer. I also work on multivariate time series forecasting.</p>
-
+{% assign scholar = 'https://scholar.google.com/citations?hl=en&user=y7Msnr4AAAAJ&view_op=list_works&sortby=pubdate' %}
+<div class="research-home">
+  <section class="bio">
+    <img class="portrait" src="/images/profile.webp" width="148" height="148" alt="">
+    <div>
+      <h1>Zhe Li <i>plum</i></h1>
+      <div class="affiliation">Singapore Management University</div>
+      <p>I study trustworthy and explainable AI. How do individual training examples shape a model’s behavior? How can we make language and multimodal models safer? My earlier work focused on time series forecasting.</p>
+      <div class="profiles">
+        <a href="{{ scholar | escape }}"><i class="fa fa-graduation-cap"></i> Google Scholar</a>
+        <a href="https://github.com/plumprc"><i class="fa fa-github"></i> GitHub</a>
+        <a href="/blog/"><i class="fa fa-book"></i> Blog</a>
+      </div>
+    </div>
+  </section>
+  <h2>Publications</h2>
   {% for paper in site.data.publications %}
-    {% if forloop.first %}<h2>Publications</h2>{% endif %}
-    {% if paper.venue contains 'arXiv' and preprints_started != true %}
-      <h2>Preprints</h2>
-      {% assign preprints_started = true %}
+    {% if paper.venue contains 'arXiv' %}
+      {% unless paper.venue == 'arXiv 2026' %}{% continue %}{% endunless %}
+      {% unless preprints_started %}
+        <h2>Recent preprints</h2>
+        {% assign preprints_started = true %}
+      {% endunless %}
     {% endif %}
     {% assign url = paper.url %}
-    {% if paper.scholar %}
+    {% if paper.arxiv %}
+      {% assign url = 'https://arxiv.org/abs/' | append: paper.arxiv %}
+    {% elsif paper.scholar %}
       {% assign url = 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=y7Msnr4AAAAJ&citation_for_view=y7Msnr4AAAAJ:' | append: paper.scholar %}
     {% endif %}
-    <p>
-      <strong><a href="{{ url | escape }}">{{ paper.title | escape }}</a></strong><br>
-      {% if paper.authors %}{{ paper.authors | escape | replace: 'Z Li', 'Zhe Li' | replace: 'Zhe Li', '<strong>Zhe Li</strong>' }}<br>{% endif %}
-      <em>{{ paper.venue }}</em>{% if paper.accepted %} · Accepted{% endif %}
-      {% if paper.arxiv %} · <a href="https://arxiv.org/abs/{{ paper.arxiv }}">arXiv</a>{% endif %}
-      {% if paper.repo %} · <a href="https://github.com/plumprc/{{ paper.repo }}">Code</a>{% endif %}
-    </p>
+    <article class="paper">
+      <div class="plate">
+        <img src="/images/papers/{{ paper.figure }}.svg" alt="" width="200" height="132" loading="lazy">
+        <span>{{ paper.venue | replace: 'arXiv', 'Preprint' | replace: 'Academia AI and Applications 2(2)', 'Academia AI' }}</span>
+      </div>
+      <div>
+        <h3><a href="{{ url | escape }}">{{ paper.title | escape }}</a></h3>
+        <div class="byline">{{ paper.authors | escape | replace: 'Z Li', 'Zhe Li' | replace: 'Zhe Li', '<strong>Zhe Li</strong>' }}</div>
+        {% if paper.summary %}<p>{{ paper.summary }}</p>{% endif %}
+        <div class="resources">
+          {% if paper.accepted %}<strong>Accepted</strong>{% endif %}
+          {% if paper.arxiv %}<a href="https://arxiv.org/pdf/{{ paper.arxiv }}">PDF</a>{% elsif paper.url %}<a href="{{ paper.url }}">OpenReview</a>{% else %}<a href="{{ url | escape }}">Scholar</a>{% endif %}
+          {% if paper.repo %}<a href="https://github.com/plumprc/{{ paper.repo }}">Code</a>{% endif %}
+        </div>
+      </div>
+    </article>
   {% endfor %}
+  <p class="all-work"><a href="{{ scholar | escape }}">All work on Google Scholar →</a></p>
 </div>
