@@ -111,7 +111,7 @@
     root: '{{ site.baseurl }}',
     scheme: '{{ site.scheme }}',
     sidebar: {{ site.sidebar | jsonify }},
-    fancybox: {{ site.fancybox }},
+    fancybox: {% if page.profile %}false{% else %}{{ site.fancybox }}{% endif %},
     motion: {{ site.use_motion }},
     duoshuo: {
       userId: '{{ site.duoshuo_info.user_id | default: }}',

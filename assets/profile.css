@@ -1,4 +1,5 @@
 /* Loaded only on the personal homepage. */
+.container .main { padding-top: clamp(24px, 5vw, 64px); }
 #posts > .post-header { display: none; }
 .research-home { color: #555; line-height: 1.65; }
 .research-home .bio, .research-home .paper {

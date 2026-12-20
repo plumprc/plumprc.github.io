@@ -26,9 +26,11 @@
   <div class="{{ container_class }} {{ page_class }} ">
     <div class="headband"></div>
 
+    {% unless page.profile %}
     <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
       <div class="header-inner"> {% include _partials/header.html %} </div>
     </header>
+    {% endunless %}
 
     <main id="main" class="main">
       <div class="main-inner">
