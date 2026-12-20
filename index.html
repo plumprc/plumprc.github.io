@@ -8,7 +8,7 @@ avatar: /images/scholar.jpg
 {% assign scholar = 'https://scholar.google.com/citations?hl=en&user=y7Msnr4AAAAJ&view_op=list_works&sortby=pubdate' %}
 <div class="research-home">
   <section class="bio">
-    <img class="portrait" src="{{ page.avatar }}" width="148" height="148" alt="Zhe Li">
+    <img class="portrait" src="{{ page.avatar }}" width="176" height="176" alt="Zhe Li">
     <div>
       <h1>Zhe Li <i>plum</i></h1>
       <div class="affiliation">Singapore Management University</div>
@@ -25,37 +25,52 @@ avatar: /images/scholar.jpg
     <p><span class="intro-icon" aria-hidden="true">📈</span> My earlier research focused on <strong>time series analysis</strong>, particularly multivariate time series forecasting. I explored neural architectures for modeling temporal and cross-variable dependencies (<a href="https://arxiv.org/abs/2302.04501">MTS-Mixers</a> and <a href="https://www.ijcai.org/proceedings/2023/0241.pdf">SMARTformer</a>). In <a href="https://arxiv.org/abs/2305.10721">RTSF</a>, I investigated how long-term forecasting models work, revealing the central role of linear mappings in capturing periodic patterns.</p>
     <p><span class="intro-icon" aria-hidden="true">🔍</span> My current research focuses on <strong>Trustworthy AI</strong> and <strong>Explainable AI</strong>, with an emphasis on large language models (LLMs) and agentic systems. I’m particularly interested in understanding how training data shapes model behavior, tracing the origins of undesirable behaviors, and developing principled approaches to improving the safety and reliability of AI systems.</p>
   </section>
-  <h2>Publications</h2>
-  {% for paper in site.data.publications %}
-    {% if paper.venue contains 'arXiv' %}
-      {% unless paper.venue == 'arXiv 2026' %}{% continue %}{% endunless %}
-      {% unless preprints_started %}
-        <h2>Recent preprints</h2>
-        {% assign preprints_started = true %}
-      {% endunless %}
-    {% endif %}
-    {% assign url = paper.url %}
-    {% if paper.arxiv %}
-      {% assign url = 'https://arxiv.org/abs/' | append: paper.arxiv %}
-    {% elsif paper.scholar %}
-      {% assign url = 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=y7Msnr4AAAAJ&citation_for_view=y7Msnr4AAAAJ:' | append: paper.scholar %}
-    {% endif %}
-    <article class="paper">
-      <div class="plate">
-        <img src="/images/papers/{{ paper.figure }}.svg" alt="" width="200" height="132" loading="lazy">
-        <span>{{ paper.venue | replace: 'arXiv', 'Preprint' | replace: 'Academia AI and Applications 2(2)', 'Academia AI' }}</span>
-      </div>
-      <div>
-        <h3><a href="{{ url | escape }}">{{ paper.title | escape }}</a></h3>
-        <div class="byline">{{ paper.authors | escape | replace: 'Z Li', 'Zhe Li' | replace: 'Zhe Li', '<strong>Zhe Li</strong>' }}</div>
-        {% if paper.summary %}<p>{{ paper.summary }}</p>{% endif %}
-        <div class="resources">
-          {% if paper.accepted %}<strong>Accepted</strong>{% endif %}
-          {% if paper.arxiv %}<a href="https://arxiv.org/pdf/{{ paper.arxiv }}">PDF</a>{% elsif paper.url %}<a href="{{ paper.url }}">OpenReview</a>{% else %}<a href="{{ url | escape }}">Scholar</a>{% endif %}
-          {% if paper.repo %}<a href="https://github.com/plumprc/{{ paper.repo }}">Code</a>{% endif %}
-        </div>
-      </div>
-    </article>
+  {% assign static_paths = site.static_files | map: 'path' %}
+  {% assign extensions = '.webp,.png,.jpg,.jpeg' | split: ',' %}
+  {% assign groups = 'preprint,ai,early' | split: ',' %}
+  {% for group in groups %}
+    {% assign papers = site.data.publications | where: 'group', group %}
+    {% if papers.size == 0 %}{% continue %}{% endif %}
+    <section id="{{ group }}">
+      {% case group %}
+        {% when 'preprint' %}<h2>Recent Preprints</h2>
+        {% when 'ai' %}<h2>Publications · Trustworthy &amp; Explainable AI</h2>
+        {% when 'early' %}<h2>Early Research · Time Series Forecasting</h2>
+      {% endcase %}
+      {% for paper in papers %}
+        {% assign url = paper.url %}
+        {% if paper.arxiv %}
+          {% assign url = 'https://arxiv.org/abs/' | append: paper.arxiv %}
+        {% elsif paper.scholar %}
+          {% assign url = 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=y7Msnr4AAAAJ&citation_for_view=y7Msnr4AAAAJ:' | append: paper.scholar %}
+        {% endif %}
+        {% assign base = '/images/papers/' | append: paper.figure %}
+        {% assign image_path = base | append: '.svg' %}
+        {% for extension in extensions %}
+          {% assign candidate = base | append: extension %}
+          {% if static_paths contains candidate %}
+            {% assign image_path = candidate %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+        <article class="paper">
+          <div class="plate">
+            <img {% unless image_path contains '.svg' %}class="paper-art" {% endunless %}src="{{ image_path | relative_url }}" alt="" width="200" height="132" loading="lazy">
+            <span>{{ paper.venue | replace: 'arXiv', 'Preprint' | replace: 'Academia AI and Applications 2(2)', 'Academia AI' }}</span>
+          </div>
+          <div>
+            <h3><a href="{{ url | escape }}">{{ paper.title | escape }}</a></h3>
+            <div class="byline">{{ paper.authors | escape | replace: 'Z Li', 'Zhe Li' | replace: 'Zhe Li', '<strong>Zhe Li</strong>' }}</div>
+            {% if paper.summary %}<p>{{ paper.summary }}</p>{% endif %}
+            <div class="resources">
+              {% if paper.accepted %}<strong>Accepted</strong>{% endif %}
+              {% if paper.arxiv %}<a href="https://arxiv.org/pdf/{{ paper.arxiv }}">PDF</a>{% elsif paper.url %}<a href="{{ paper.url }}">OpenReview</a>{% else %}<a href="{{ url | escape }}">Scholar</a>{% endif %}
+              {% if paper.repo %}<a href="https://github.com/plumprc/{{ paper.repo }}">Code</a>{% endif %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
   {% endfor %}
   <p class="all-work"><a href="{{ scholar | escape }}">All work on Google Scholar →</a></p>
 </div>

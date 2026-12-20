@@ -1,3 +1,5 @@
+# Homepage groups: preprint, ai, early. Entries without a group stay off the homepage.
+# Place matching images in images/papers/<figure>.{webp,png,jpg,jpeg} to override the SVG.
 - title: "Which Influence Are We Estimating? The Role of Counterfactual Specifications in Data Attribution"
   venue: ICLR 2027
   accepted: true
@@ -5,6 +7,7 @@
   authors: Z Li, W Zhao, P Zhang, J Sun
   arxiv: "2609.31214"
   repo: Influence_Estimation
+  group: ai
   figure: counterfactual
   summary: How does the choice of counterfactual change the influence we attribute to a training example?
 - title: "CARS: Convergence-Aware Representation Steering for Multimodal Large Language Model Safety"
@@ -12,6 +15,7 @@
   accepted: true
   authors: Wei Zhao, Zhe Li, Jun Sun
   url: https://openreview.net/forum?id=jrZeSleifR
+  group: ai
   figure: cars
   summary: CARS uses convergence to guide representation steering for safer multimodal models.
 - title: "ClawGuard: A Runtime Security Framework for Tool-Augmented LLM Agents Against Indirect Prompt Injection"
@@ -20,6 +24,7 @@
   scholar: ULOm3_A8WrAC
   authors: W Zhao, Z Li, P Zhang, J Sun
   arxiv: "2604.11790"
+  group: ai
   figure: guard
   summary: ClawGuard checks tool use at runtime to protect language model agents from indirect prompt injection.
 - title: "Where Did It Go Wrong? Attributing Undesirable LLM Behaviors via Representation Gradient Tracing"
@@ -28,21 +33,25 @@
   authors: Z Li, W Zhao, Y Li, J Sun
   arxiv: "2510.02334"
   repo: RepT
+  group: ai
   figure: tracing
 - title: "Q-MLLM: Vector Quantization for Robust Multimodal Large Language Model Security"
   venue: NDSS 2026
   scholar: MXK_kJrjxJIC
   authors: W Zhao, Z Li, Y Li, J Sun
+  group: ai
   figure: quantize
 - title: "AutoBackdoor: Automating Backdoor Attacks via LLM Agents"
   venue: Findings of EMNLP 2026
   scholar: 3fE2CSJIrl8C
   authors: Y Li, Z Li, W Zhao, NM Min, H Huang, X Ma, J Sun
+  group: ai
   figure: agents
 - title: "Unleashing the Unseen: Harnessing Benign Datasets for Jailbreaking Large Language Models"
   venue: Findings of EACL 2026
   scholar: 5nxA0vEk-isC
   authors: W Zhao, Z Li, Y Li, J Sun
+  group: ai
   figure: unseen
 - title: "Do Influence Functions Work on Large Language Models?"
   venue: Findings of EMNLP 2025
@@ -50,11 +59,13 @@
   authors: Z Li, W Zhao, Y Li, J Sun
   arxiv: "2409.19998"
   repo: Failures-of-Influence-Functions-in-LLMs
+  group: ai
   figure: influence
 - title: "Zero-Shot Defense Against Toxic Images via Inherent Multimodal Alignment in LVLMs"
   venue: Findings of EMNLP 2025
   scholar: 0EnyYjriUFMC
   authors: W Zhao, Z Li, Y Li, J Sun
+  group: ai
   figure: alignment
 - title: "MTS-Mixers: Multivariate Time Series Forecasting via Factorized Temporal and Channel Mixing"
   venue: IJCNN 2025
@@ -62,40 +73,47 @@
   authors: Z Li, X Li, Z Rao, L Pan, Z Xu
   arxiv: "2302.04501"
   repo: MTS-Mixers
+  group: early
   figure: temporal
 - title: "Defending Large Language Models Against Jailbreak Attacks via Layer-specific Editing"
   venue: Findings of EMNLP 2024
   scholar: IjCSPb-OGe4C
   authors: W Zhao, Z Li, Y Li, Y Zhang, J Sun
+  group: ai
   figure: layers
 - title: "SMARTformer: Semi-Autoregressive Transformer with Efficient Integrated Window Attention for Long Time Series Forecasting"
   venue: IJCAI 2023
   scholar: 9yKSN-GCB0IC
   authors: Y Li, S Qi, Z Li, Z Rao, L Pan, Z Xu
+  group: early
   figure: windows
 - title: "Revisiting Long-term Time Series Forecasting: An Investigation on Linear Mapping"
   venue: Academia AI and Applications 2(2)
   scholar: 2osOgNQ5qMEC
   authors: Z Li, S Qi, Y Li, Z Xu
   repo: RTSF
+  group: early
   figure: linear
 - title: "Tripwire: Triggering Aligned Refusal via Statistically Certified Safety Neurons"
   venue: arXiv 2026
   scholar: _kc_bZDykSQC
   authors: W Zhao, Z Li, P Zhang, J Sun
   arxiv: "2608.14392"
+  group: preprint
   figure: tripwire
 - title: "When Medical Safety Alignment Fails: A Benchmark for Evaluating LLMs on High-Risk Medical Queries"
   venue: arXiv 2026
   scholar: 4TOpqqG69KYC
   authors: Y Li, J Sun, W Zhao, Z Li, Y Wu, H Huang, X Zheng, X Ma
   arxiv: "2606.28332"
+  group: preprint
   figure: medical
 - title: "Backdoor4Good: Benchmarking Beneficial Uses of Backdoors in LLMs"
   venue: arXiv 2026
   scholar: Zph67rFs4hoC
   authors: Y Li, W Zhao, Z Li, NM Min, H Huang, Y Zhao, X Ma, YG Jiang, J Sun
   arxiv: "2603.07452"
+  group: preprint
   figure: beneficial
 - title: "SoK: a Comprehensive Causality Analysis Framework for Large Language Model Security"
   venue: arXiv 2025

@@ -9,7 +9,7 @@
   align-items: center;
 }
 .research-home .portrait {
-  width: 148px; max-width: 95%; height: auto; margin: auto;
+  box-sizing: border-box; width: 176px; max-width: 100%; height: auto; margin: auto;
   border: 1px solid #eee; border-radius: 50%; padding: 4px;
 }
 .research-home h1, .research-home h2, .research-home h3 {
@@ -27,6 +27,7 @@
 .research-home .paper { padding: 24px 0; border-bottom: 1px solid #eee; }
 .research-home .plate { position: relative; background: #f6f6f6; }
 .research-home .plate img { display: block; width: 100%; height: auto; padding: 0; margin: 0; border: none; }
+.research-home .plate img.paper-art { box-sizing: border-box; aspect-ratio: 200 / 132; object-fit: contain; background: white; padding: 28px 2px 3px; }
 .research-home .plate span {
   position: absolute; top: 0; left: 0; background: #222; color: white;
   padding: 3px 9px; font-size: 12px; font-weight: 600; letter-spacing: .25px;
@@ -41,7 +42,7 @@
 .research-home .all-work { margin-top: 28px; text-align: center; }
 @media (max-width: 600px) {
   .research-home .bio { display: block; }
-  .research-home .portrait { width: 80px; float: right; margin: 0 0 10px 10px; }
+  .research-home .portrait { width: 92px; float: right; margin: 0 0 10px 10px; }
   .research-home .affiliation { font-size: 14px; }
   .research-home .paper { display: block; }
   .research-home .plate { float: left; width: 128px; margin: 3px 14px 6px 0; }
