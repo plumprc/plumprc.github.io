@@ -22,7 +22,7 @@ avatar: /images/scholar.jpg
   </section>
   <section class="interests">
     <h2>Research Interests</h2>
-    <p><span class="intro-icon" aria-hidden="true">📈</span> My earlier research focused on <strong>time series analysis</strong>, particularly multivariate time series forecasting. I explored neural architectures for modeling temporal and cross-variable dependencies (<a href="https://arxiv.org/abs/2302.04501">MTS-Mixers</a> and <a href="https://www.ijcai.org/proceedings/2023/0241.pdf">SMARTformer</a>). In <a href="https://arxiv.org/abs/2305.10721">RTSF</a>, I investigated how long-term forecasting models work, revealing the central role of linear mappings in capturing periodic patterns.</p>
+    <p><span class="intro-icon" aria-hidden="true">📈</span> My earlier research focused on <strong>time series analysis</strong>, particularly multivariate time series forecasting. I explored neural architectures for modeling temporal and cross-variable dependencies (<a href="https://arxiv.org/abs/2302.04501">MTS-Mixers</a> and <a href="https://ijcai.org/proceedings/2023/0241.pdf">SMARTformer</a>). In <a href="https://arxiv.org/abs/2305.10721">RTSF</a>, I investigated how long-term forecasting models work, revealing the central role of linear mappings in capturing periodic patterns.</p>
     <p><span class="intro-icon" aria-hidden="true">🔍</span> My current research focuses on <strong>Trustworthy AI</strong> and <strong>Explainable AI</strong>, with an emphasis on large language models (LLMs) and agentic systems. I’m particularly interested in understanding how training data shapes model behavior, tracing the origins of undesirable behaviors, and developing principled approaches to improving the safety and reliability of AI systems.</p>
   </section>
   {% assign static_paths = site.static_files | map: 'path' %}
@@ -42,12 +42,7 @@ avatar: /images/scholar.jpg
     <section id="{{ group }}">
       <h2>{{ heading }}</h2>
       {% for paper in papers %}
-        {% assign url = paper.url %}
-        {% if paper.arxiv %}
-          {% assign url = 'https://arxiv.org/abs/' | append: paper.arxiv %}
-        {% elsif paper.scholar %}
-          {% assign url = 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=y7Msnr4AAAAJ&citation_for_view=y7Msnr4AAAAJ:' | append: paper.scholar %}
-        {% endif %}
+        {% assign url = paper.pdf | default: paper.url %}
         {% assign base = '/images/papers/' | append: paper.figure %}
         {% assign image_path = base | append: '.svg' %}
         {% for extension in extensions %}
@@ -64,13 +59,13 @@ avatar: /images/scholar.jpg
           </a>
           <div>
             <h3><a href="{{ url | escape }}">{{ paper.title | escape }}</a></h3>
-            <div class="byline">{{ paper.authors | escape | replace: 'Z Li', 'Zhe Li' | replace: 'Zhe Li', '<strong>Zhe Li</strong>' }}</div>
-            {% if paper.summary %}<p>{{ paper.summary }}</p>{% endif %}
-            <div class="resources">
-              {% if paper.accepted %}<strong>Accepted</strong>{% endif %}
-              {% if paper.arxiv %}<a href="https://arxiv.org/pdf/{{ paper.arxiv }}">PDF</a>{% elsif paper.url %}<a href="{{ paper.url }}">OpenReview</a>{% else %}<a href="{{ url | escape }}">Scholar</a>{% endif %}
-              {% if paper.repo %}<a href="https://github.com/plumprc/{{ paper.repo }}">Code</a>{% endif %}
-            </div>
+            <div class="byline">{{ paper.authors | escape | replace: 'Zhe Li', '<strong>Zhe Li</strong>' }}</div>
+            {% if paper.pdf or paper.code %}
+              <div class="resources">
+                {% if paper.pdf %}<a href="{{ paper.pdf | escape }}">PDF</a>{% endif %}
+                {% if paper.code %}<a href="{{ paper.code | escape }}">Code</a>{% endif %}
+              </div>
+            {% endif %}
           </div>
         </article>
       {% endfor %}
