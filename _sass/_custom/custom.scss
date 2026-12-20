@@ -8,6 +8,14 @@
   letter-spacing: .08em;
   line-height: 2.1;
 
+  img {
+    display: block;
+    width: 224px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 10px;
+  }
+
   &::before {
     content: "";
     display: block;

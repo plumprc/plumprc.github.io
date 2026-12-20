@@ -259,6 +259,8 @@ toc:
 
 
 sidebar:
+  display_name: plum
+  tagline: 旅の途中
   # Sidebar Position, available value: left | right
   position: left
   #position: right

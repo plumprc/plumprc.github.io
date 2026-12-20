@@ -32,13 +32,9 @@
         <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
           <img class="site-author-image" itemprop="image"
                src="{% assign default_avatar = site.images | append: '/avatar.gif' %}{{ site.avatar | default: default_avatar | relative_url }}"
-               alt="{{ site.author }}" />
-          <p class="site-author-name" itemprop="name">{{ site.author }}</p>
-           {% if site.seo %}
-              <p class="site-description motion-element" itemprop="description">{{ site.signature }}</p>
-           {% else %}
-              <p class="site-description motion-element" itemprop="description">{{ site.description }}</p>
-          {% endif %}
+               alt="{{ site.sidebar.display_name | default: site.author | escape }}" />
+          <p class="site-author-name" itemprop="name">{{ site.sidebar.display_name | default: site.author | escape }}</p>
+          <p class="site-description motion-element" lang="ja" itemprop="description">{{ site.sidebar.tagline | default: site.description | escape }}</p>
         </div>
         <nav class="site-state motion-element">
 
