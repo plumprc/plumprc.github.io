@@ -12,13 +12,18 @@ avatar: /images/scholar.jpg
     <div>
       <h1>Zhe Li <i>plum</i></h1>
       <div class="affiliation">Singapore Management University</div>
-      <p>I study trustworthy and explainable AI. How do individual training examples shape a model’s behavior? How can we make language and multimodal models safer? My earlier work focused on time series forecasting.</p>
+      <p><span class="intro-icon" aria-hidden="true">🎓</span> I’m a third-year Ph.D. candidate in the School of Computing and Information Systems (SCIS) at Singapore Management University (SMU), where I’m fortunate to be advised by <a href="https://sunjun.site/">Prof. Jun Sun</a>. Prior to joining SMU, I received my B.Eng. in Software Engineering from Tianjin University (TJU) and my M.Eng. in Computer Science from Harbin Institute of Technology, Shenzhen (HITSZ).</p>
       <div class="profiles">
         <a href="{{ scholar | escape }}"><i class="fa fa-graduation-cap"></i> Google Scholar</a>
         <a href="https://github.com/plumprc"><i class="fa fa-github"></i> GitHub</a>
         <a href="/blog/"><i class="fa fa-book"></i> Blog</a>
       </div>
     </div>
+  </section>
+  <section class="interests">
+    <h2>Research Interests</h2>
+    <p><span class="intro-icon" aria-hidden="true">📈</span> My earlier research focused on <strong>time series analysis</strong>, particularly multivariate time series forecasting. I explored neural architectures for modeling temporal and cross-variable dependencies (<a href="https://arxiv.org/abs/2302.04501">MTS-Mixers</a> and <a href="https://www.ijcai.org/proceedings/2023/0241.pdf">SMARTformer</a>). In <a href="https://arxiv.org/abs/2305.10721">RTSF</a>, I investigated how long-term forecasting models work, revealing the central role of linear mappings in capturing periodic patterns.</p>
+    <p><span class="intro-icon" aria-hidden="true">🔍</span> My current research focuses on <strong>Trustworthy AI</strong> and <strong>Explainable AI</strong>, with an emphasis on large language models (LLMs) and agentic systems. I’m particularly interested in understanding how training data shapes model behavior, tracing the origins of undesirable behaviors, and developing principled approaches to improving the safety and reliability of AI systems.</p>
   </section>
   <h2>Publications</h2>
   {% for paper in site.data.publications %}

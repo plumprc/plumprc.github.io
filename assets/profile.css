@@ -19,6 +19,8 @@
 .research-home h1 i { font: italic 20px Georgia,serif; margin-left: 6px; color: #888; }
 .research-home .affiliation { color: #666; font-size: 16px; }
 .research-home p { margin: 12px 0; text-align: left; }
+.research-home .intro-icon { font-size: .94em; margin-right: .22em; }
+.research-home .interests p { margin-top: 16px; }
 .research-home .profiles, .research-home .resources { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .research-home .fa { margin-right: 3px; }
 .research-home h2 { margin-top: 44px; font-size: 23px; padding-bottom: 10px; border-bottom: 2px solid #333; }
