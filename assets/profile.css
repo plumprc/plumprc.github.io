@@ -25,7 +25,7 @@
 .research-home .fa { margin-right: 3px; }
 .research-home h2 { margin-top: 44px; font-size: 23px; padding-bottom: 10px; border-bottom: 2px solid #333; }
 .research-home .paper { padding: 24px 0; border-bottom: 1px solid #eee; }
-.research-home .plate { position: relative; background: #f6f6f6; }
+.research-home .plate { display: block; position: relative; background: #f6f6f6; border: 0; cursor: zoom-in; }
 .research-home .plate img { display: block; width: 100%; height: auto; padding: 0; margin: 0; border: none; }
 .research-home .plate img.paper-art { box-sizing: border-box; aspect-ratio: 200 / 132; object-fit: contain; background: white; padding: 28px 2px 3px; }
 .research-home .plate span {
@@ -50,4 +50,36 @@
   .research-home .paper::after { content: ""; display: block; clear: both; }
   .research-home h3 { font-size: 16px; }
   .research-home .profiles { gap: 12px; }
+}
+
+.research-home .plate:is(:hover, :focus-visible) { outline: 1px solid #aaa; outline-offset: 3px; }
+body:has(#figure-viewer[open]) { overflow: hidden; }
+#figure-viewer {
+  box-sizing: border-box;
+  width: min(94vw, 1320px);
+  max-width: 94vw;
+  max-height: 94vh;
+  max-height: 94dvh;
+  border: 0;
+  padding: 0;
+  background: white;
+  color: #222;
+}
+#figure-viewer::backdrop { background: rgba(0,0,0,.78); }
+#figure-viewer .figure-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px 8px 18px;
+  line-height: 1.4;
+  font-size: 14px;
+}
+#figure-viewer button {
+  flex: none; width: 40px; height: 40px; background: none; border: 0;
+  font-size: 28px; line-height: 1; color: #444; cursor: pointer;
+}
+#figure-viewer img {
+  display: block; width: calc(100% - 24px); height: auto; max-height: 73vh;
+  object-fit: contain; margin: 0 auto 12px; cursor: zoom-out;
 }
