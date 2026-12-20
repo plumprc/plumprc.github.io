@@ -67,6 +67,7 @@
   authors: Wei Zhao, Zhe Li, Yige Li, Jun Sun
   scholar: 0EnyYjriUFMC
   pdf: https://aclanthology.org/2025.findings-emnlp.767.pdf
+  code: https://huggingface.co/vincentchao/llava_helper_next
   group: ai
   figure: alignment
 - title: "MTS-Mixers: Multivariate Time Series Forecasting via Factorized Temporal and Channel Mixing"
@@ -105,6 +106,7 @@
   authors: Wei Zhao, Zhe Li, Peixin Zhang, Jun Sun
   scholar: _kc_bZDykSQC
   pdf: https://arxiv.org/pdf/2608.14392
+  code: https://anonymous.4open.science/r/Tripwire-65C4
   group: preprint
   figure: tripwire
 - title: "When Medical Safety Alignment Fails: A Benchmark for Evaluating LLMs on High-Risk Medical Queries"
