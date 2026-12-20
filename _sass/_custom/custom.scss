@@ -1,1 +1,18 @@
 // Custom styles.
+.sidebar-verse {
+  margin: 26px auto 0;
+  color: #bbb;
+  text-align: center;
+  font-family: "Songti SC", SimSun, serif;
+  font-size: 14px;
+  letter-spacing: .08em;
+  line-height: 2.1;
+
+  &::before {
+    content: "";
+    display: block;
+    width: 56px;
+    margin: 0 auto 20px;
+    border-top: 1px solid #555;
+  }
+}
