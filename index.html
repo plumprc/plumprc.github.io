@@ -1,5 +1,32 @@
 ---
-layout: index
+layout: academic
 ---
-
-<p>test233</p>
+{% assign profile = site.data.profile %}
+<section class="intro">
+  <img src="{{ profile.image }}" width="168" height="168" alt="">
+  <div>
+    <h1>{{ profile.name }} <span>{{ profile.nickname }}</span></h1>
+    {% if profile.position %}<p class="position">{{ profile.position }}</p>{% endif %}
+    <p>{{ profile.bio }}</p>
+    <div class="links">{% for link in profile.links %}<a href="{{ link[1] }}">{{ link[0] }} ↗</a>{% endfor %}</div>
+  </div>
+</section>
+<section id="research">
+  <h2>Selected research</h2>
+  {% for work in site.data.publications %}
+  <article class="work">
+    <img src="/images/{{ work.figure }}.svg" width="190" height="124" alt="">
+    <div>
+      <small>arXiv · {{ work.year }}</small>
+      <h3><a href="https://arxiv.org/abs/{{ work.arxiv }}">{{ work.title }}</a></h3>
+      <div class="authors">{{ work.authors | replace: profile.name, '<strong>NAME</strong>' | replace: 'NAME', profile.name }}</div>
+      <p>{{ work.summary }}</p>
+      <div class="links"><a href="https://arxiv.org/pdf/{{ work.arxiv }}">PDF ↗</a><a href="https://github.com/plumprc/{{ work.repo }}">Code ↗</a></div>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+<section>
+  <h2><a class="more" href="/blog/">All posts →</a>Blog</h2>
+  {% for post in site.posts limit:3 %}{% include note-row.html %}{% endfor %}
+</section>

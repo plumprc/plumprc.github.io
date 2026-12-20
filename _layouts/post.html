@@ -1,16 +1,14 @@
 ---
-layout: layout
+layout: academic
 ---
-
-{% assign __ = site.data.languages[site.language] %}
-{% include post.html %}
-
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  tex2jax: {
-    inlineMath: [['$','$'], ['\\(','\\)']],
-    processEscapes: true
-  }
-});
+<article lang="zh-Hans" class="post">
+  <a href="/blog/">← Blog</a>
+  <h1>{{ page.title | escape }}</h1>
+  <small>{{ page.date | date: '%Y-%m-%d' }} · {{ page.categories | join: ' / ' }}</small>
+  <div class="body">{{ content }}</div>
+  <a href="/blog/">← 全部文章</a>
+</article>
+<script>
+window.MathJax = {tex2jax: {inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true}};
 </script>
-<script src="https://cdn.bootcss.com/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>

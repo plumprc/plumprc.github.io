@@ -1,0 +1,28 @@
+- title: "Which Influence Are We Estimating? The Role of Counterfactual Specifications in Data Attribution"
+  authors: Zhe Li, Wei Zhao, Peixin Zhang, Jun Sun
+  year: 2026
+  arxiv: "2609.31214"
+  repo: Influence_Estimation
+  figure: counterfactual
+  summary: How does the choice of counterfactual change what we measure as a training example’s influence?
+- title: "Where Did It Go Wrong? Attributing Undesirable LLM Behaviors via Representation Gradient Tracing"
+  authors: Zhe Li, Wei Zhao, Yige Li, Jun Sun
+  year: 2025
+  arxiv: "2510.02334"
+  repo: RepT
+  figure: tracing
+  summary: RepT traces unwanted model behavior back to training examples using gradients in representation space.
+- title: Do Influence Functions Work on Large Language Models?
+  authors: Zhe Li, Wei Zhao, Yige Li, Jun Sun
+  year: 2024
+  arxiv: "2409.19998"
+  repo: Failures-of-Influence-Functions-in-LLMs
+  figure: influence
+  summary: An empirical study of when influence functions can identify the examples that shape an LLM’s predictions.
+- title: "MTS-Mixers: Multivariate Time Series Forecasting via Factorized Temporal and Channel Mixing"
+  authors: Zhe Li, Zhongwen Rao, Lujia Pan, Zenglin Xu
+  year: 2023
+  arxiv: "2302.04501"
+  repo: MTS-Mixers
+  figure: temporal
+  summary: MTS-Mixers model patterns over time separately from interactions between variables.

@@ -4,22 +4,21 @@
 # ---------------------------------------------------------------
 
 # Site
-title: 梅雨明けの
+title: Zhe Li
 subtitle: 
-description: 尘埃深处
-author: plumprc
+description: Zhe Li | Machine learning research and notes
+author: Zhe Li
 # Support language: de, en, fr-FR, id, ja, ko, pt-BR, pt, ru, zh-Hans, zh-hk, zh-tw
 language: zh-Hans
 date_format: '%Y-%m-%d'
 
 # URL
 ## If your site is put in a subdirectory, set url as 'http://yoursite.com' and baseurl as '/child'
-url:
+url: https://plumprc.github.io
 baseurl:
 permalink: pretty
 
 # Pagination
-paginate: 10
 #paginate_path: "/page:num/"
 #archive:
   #paginate: 10
