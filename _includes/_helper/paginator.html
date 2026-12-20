@@ -32,7 +32,7 @@
   {% for i in (1..left_end) %}
     {% assign href = site.paginate_path | relative_url | replace: '//', '/' | replace: ':num', i %}
     {% if i == 1 %}
-      {% assign href = "/" | relative_url %}
+      {% assign href = "/blog/" | relative_url %}
     {% endif %}
     <a class="page-number" href="{{ href }}">{{ i }}</a>
   {% endfor %}

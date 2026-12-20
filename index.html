@@ -1,32 +1,32 @@
 ---
-layout: academic
+layout: page
+title: Zhe Li (plum)
+lang: en
 ---
-{% assign profile = site.data.profile %}
-<section class="intro">
-  <img src="{{ profile.image }}" width="168" height="168" alt="">
-  <div>
-    <h1>{{ profile.name }} <span>{{ profile.nickname }}</span></h1>
-    {% if profile.position %}<p class="position">{{ profile.position }}</p>{% endif %}
-    <p>{{ profile.bio }}</p>
-    <div class="links">{% for link in profile.links %}<a href="{{ link[1] }}">{{ link[0] }} ↗</a>{% endfor %}</div>
-  </div>
-</section>
-<section id="research">
-  <h2>Selected research</h2>
-  {% for work in site.data.publications %}
-  <article class="work">
-    <img src="/images/{{ work.figure }}.svg" width="190" height="124" alt="">
-    <div>
-      <small>arXiv · {{ work.year }}</small>
-      <h3><a href="https://arxiv.org/abs/{{ work.arxiv }}">{{ work.title }}</a></h3>
-      <div class="authors">{{ work.authors | replace: profile.name, '<strong>NAME</strong>' | replace: 'NAME', profile.name }}</div>
-      <p>{{ work.summary }}</p>
-      <div class="links"><a href="https://arxiv.org/pdf/{{ work.arxiv }}">PDF ↗</a><a href="https://github.com/plumprc/{{ work.repo }}">Code ↗</a></div>
-    </div>
-  </article>
+<div class="post-body">
+  <p style="text-align:center">Singapore Management University<br>
+    <a href="https://scholar.google.com/citations?hl=en&amp;user=y7Msnr4AAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a>
+    &ensp;·&ensp; <a href="https://github.com/plumprc">GitHub</a>
+    &ensp;·&ensp; <a href="/blog/">Blog</a>
+  </p>
+  <p>I study trustworthy and explainable AI. My research focuses on how training examples shape language model behavior and how we can make language and multimodal models safer. I also work on multivariate time series forecasting.</p>
+
+  {% for paper in site.data.publications %}
+    {% if forloop.first %}<h2>Publications</h2>{% endif %}
+    {% if paper.venue contains 'arXiv' and preprints_started != true %}
+      <h2>Preprints</h2>
+      {% assign preprints_started = true %}
+    {% endif %}
+    {% assign url = paper.url %}
+    {% if paper.scholar %}
+      {% assign url = 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=y7Msnr4AAAAJ&citation_for_view=y7Msnr4AAAAJ:' | append: paper.scholar %}
+    {% endif %}
+    <p>
+      <strong><a href="{{ url | escape }}">{{ paper.title | escape }}</a></strong><br>
+      {% if paper.authors %}{{ paper.authors | escape | replace: 'Z Li', 'Zhe Li' | replace: 'Zhe Li', '<strong>Zhe Li</strong>' }}<br>{% endif %}
+      <em>{{ paper.venue }}</em>{% if paper.accepted %} · Accepted{% endif %}
+      {% if paper.arxiv %} · <a href="https://arxiv.org/abs/{{ paper.arxiv }}">arXiv</a>{% endif %}
+      {% if paper.repo %} · <a href="https://github.com/plumprc/{{ paper.repo }}">Code</a>{% endif %}
+    </p>
   {% endfor %}
-</section>
-<section>
-  <h2><a class="more" href="/blog/">All posts →</a>Blog</h2>
-  {% for post in site.posts limit:3 %}{% include note-row.html %}{% endfor %}
-</section>
+</div>

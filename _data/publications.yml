@@ -1,28 +1,100 @@
 - title: "Which Influence Are We Estimating? The Role of Counterfactual Specifications in Data Attribution"
-  authors: Zhe Li, Wei Zhao, Peixin Zhang, Jun Sun
-  year: 2026
+  venue: ICLR 2027
+  accepted: true
+  scholar: M3ejUd6NZC8C
+  authors: Z Li, W Zhao, P Zhang, J Sun
   arxiv: "2609.31214"
   repo: Influence_Estimation
-  figure: counterfactual
-  summary: How does the choice of counterfactual change what we measure as a training example’s influence?
+- title: "CARS: Convergence-Aware Representation Steering for Multimodal Large Language Model Safety"
+  venue: ICLR 2027
+  accepted: true
+  authors: Wei Zhao, Zhe Li, Jun Sun
+  url: https://openreview.net/forum?id=jrZeSleifR
+- title: "ClawGuard: A Runtime Security Framework for Tool-Augmented LLM Agents Against Indirect Prompt Injection"
+  venue: ICSE 2027
+  accepted: true
+  scholar: ULOm3_A8WrAC
+  authors: W Zhao, Z Li, P Zhang, J Sun
+  arxiv: "2604.11790"
 - title: "Where Did It Go Wrong? Attributing Undesirable LLM Behaviors via Representation Gradient Tracing"
-  authors: Zhe Li, Wei Zhao, Yige Li, Jun Sun
-  year: 2025
+  venue: ICLR 2026
+  scholar: 8k81kl-MbHgC
+  authors: Z Li, W Zhao, Y Li, J Sun
   arxiv: "2510.02334"
   repo: RepT
-  figure: tracing
-  summary: RepT traces unwanted model behavior back to training examples using gradients in representation space.
-- title: Do Influence Functions Work on Large Language Models?
-  authors: Zhe Li, Wei Zhao, Yige Li, Jun Sun
-  year: 2024
+- title: "Q-MLLM: Vector Quantization for Robust Multimodal Large Language Model Security"
+  venue: NDSS 2026
+  scholar: MXK_kJrjxJIC
+  authors: W Zhao, Z Li, Y Li, J Sun
+- title: "AutoBackdoor: Automating Backdoor Attacks via LLM Agents"
+  venue: Findings of EMNLP 2026
+  scholar: 3fE2CSJIrl8C
+  authors: Y Li, Z Li, W Zhao, NM Min, H Huang, X Ma, J Sun
+- title: "Unleashing the Unseen: Harnessing Benign Datasets for Jailbreaking Large Language Models"
+  venue: Findings of EACL 2026
+  scholar: 5nxA0vEk-isC
+  authors: W Zhao, Z Li, Y Li, J Sun
+- title: "Do Influence Functions Work on Large Language Models?"
+  venue: Findings of EMNLP 2025
+  scholar: Y0pCki6q_DkC
+  authors: Z Li, W Zhao, Y Li, J Sun
   arxiv: "2409.19998"
   repo: Failures-of-Influence-Functions-in-LLMs
-  figure: influence
-  summary: An empirical study of when influence functions can identify the examples that shape an LLM’s predictions.
+- title: "Zero-Shot Defense Against Toxic Images via Inherent Multimodal Alignment in LVLMs"
+  venue: Findings of EMNLP 2025
+  scholar: 0EnyYjriUFMC
+  authors: W Zhao, Z Li, Y Li, J Sun
 - title: "MTS-Mixers: Multivariate Time Series Forecasting via Factorized Temporal and Channel Mixing"
-  authors: Zhe Li, Zhongwen Rao, Lujia Pan, Zenglin Xu
-  year: 2023
+  venue: IJCNN 2025
+  scholar: u-x6o8ySG0sC
+  authors: Z Li, X Li, Z Rao, L Pan, Z Xu
   arxiv: "2302.04501"
   repo: MTS-Mixers
-  figure: temporal
-  summary: MTS-Mixers model patterns over time separately from interactions between variables.
+- title: "Defending Large Language Models Against Jailbreak Attacks via Layer-specific Editing"
+  venue: Findings of EMNLP 2024
+  scholar: IjCSPb-OGe4C
+  authors: W Zhao, Z Li, Y Li, Y Zhang, J Sun
+- title: "SMARTformer: Semi-Autoregressive Transformer with Efficient Integrated Window Attention for Long Time Series Forecasting"
+  venue: IJCAI 2023
+  scholar: 9yKSN-GCB0IC
+  authors: Y Li, S Qi, Z Li, Z Rao, L Pan, Z Xu
+- title: "Revisiting Long-term Time Series Forecasting: An Investigation on Linear Mapping"
+  venue: Academia AI and Applications 2(2)
+  scholar: 2osOgNQ5qMEC
+  authors: Z Li, S Qi, Y Li, Z Xu
+  repo: RTSF
+- title: "Tripwire: Triggering Aligned Refusal via Statistically Certified Safety Neurons"
+  venue: arXiv 2026
+  scholar: _kc_bZDykSQC
+  authors: W Zhao, Z Li, P Zhang, J Sun
+  arxiv: "2608.14392"
+- title: "When Medical Safety Alignment Fails: A Benchmark for Evaluating LLMs on High-Risk Medical Queries"
+  venue: arXiv 2026
+  scholar: 4TOpqqG69KYC
+  authors: Y Li, J Sun, W Zhao, Z Li, Y Wu, H Huang, X Zheng, X Ma
+  arxiv: "2606.28332"
+- title: "Backdoor4Good: Benchmarking Beneficial Uses of Backdoors in LLMs"
+  venue: arXiv 2026
+  scholar: Zph67rFs4hoC
+  authors: Y Li, W Zhao, Z Li, NM Min, H Huang, Y Zhao, X Ma, YG Jiang, J Sun
+  arxiv: "2603.07452"
+- title: "SoK: a Comprehensive Causality Analysis Framework for Large Language Model Security"
+  venue: arXiv 2025
+  scholar: kNdYIx-mwKoC
+  authors: W Zhao, Z Li, J Sun
+  arxiv: "2512.04841"
+- title: "Enhancing Multivariate Time Series Forecasting with Mutual Information-driven Cross-Variable and Temporal Modeling"
+  venue: arXiv 2024
+  scholar: UeHWp8X0CEIC
+  authors: S Qi, L Wen, Y Li, Y Yang, Z Li, Z Rao, L Pan, Z Xu
+  arxiv: "2403.00869"
+- title: "Causality Analysis for Evaluating the Security of Large Language Models"
+  venue: arXiv 2023
+  scholar: qjMakFHDy7sC
+  authors: W Zhao, Z Li, J Sun
+  arxiv: "2312.07876"
+- title: "Ti-MAE: Self-Supervised Masked Time Series Autoencoders"
+  venue: arXiv 2023
+  scholar: d1gkVwhDpl0C
+  authors: Z Li, Z Rao, L Pan, P Wang, Z Xu
+  arxiv: "2301.08871"

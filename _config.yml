@@ -4,22 +4,23 @@
 # ---------------------------------------------------------------
 
 # Site
-title: Zhe Li
+title: 梅雨明けの
 subtitle: 
-description: Zhe Li | Machine learning research and notes
-author: Zhe Li
+description: 尘埃深处
+author: plumprc
 # Support language: de, en, fr-FR, id, ja, ko, pt-BR, pt, ru, zh-Hans, zh-hk, zh-tw
 language: zh-Hans
 date_format: '%Y-%m-%d'
 
 # URL
 ## If your site is put in a subdirectory, set url as 'http://yoursite.com' and baseurl as '/child'
-url: https://plumprc.github.io
+url:
 baseurl:
 permalink: pretty
 
 # Pagination
-#paginate_path: "/page:num/"
+paginate: 10
+paginate_path: "/blog/page:num/"
 #archive:
   #paginate: 10
   #paginate_path: "/page:num/"
@@ -117,6 +118,7 @@ index_with_subtitle: false
 # When running the site in a subdirectory (e.g. domain.tld/blog), remove the leading slash (/archives -> archives)
 menu:
   home: /
+  blog: /blog/
   categories: /categories/
   #about: /about/
   archives: /archives/
@@ -134,6 +136,7 @@ menu_icons:
   enable: true
   KeyMapsToMenuItemKey: NameOfTheIconFromFontAwesome
   home: home
+  blog: book
   about: user
   categories: th
   schedule: calendar

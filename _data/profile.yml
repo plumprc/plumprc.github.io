@@ -1,6 +1,0 @@
-name: Zhe Li
-nickname: plum
-image: /images/profile.webp
-bio: I study how training data shapes the behavior of language models. Which examples are responsible for a particular prediction, and how reliably can we trace it back to them? My earlier work focused on multivariate time series forecasting.
-links:
-  GitHub: https://github.com/plumprc
